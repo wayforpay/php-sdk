@@ -78,12 +78,16 @@ class TransactionService extends TransactionBase
 
         $data = array_merge($default, $data);
 
+        $transactionStatus = !empty($data['transactionStatus']) ? $data['transactionStatus'] : '';
+        $status = !empty($data['status']) ? $data['status'] : $transactionStatus;
+        $transactionStatus = !empty($transactionStatus) ? $transactionStatus : $status;
+
         return new self(
             $data['orderReference'],
             (new DateTime('@' . $data['createdDate']))->setTimezone(new DateTimeZone(date_default_timezone_get())),
             $data['amount'],
             $data['currency'],
-            $data['transactionStatus'],
+            $transactionStatus,
             (new DateTime('@' . $data['processingDate']))->setTimezone(new DateTimeZone(date_default_timezone_get())),
             $data['reasonCode'],
             $data['reason'],
