@@ -110,7 +110,7 @@ class TransactionHistory extends TransactionBase
         $fee = null,
         $baseAmount = null,
         $baseCurrency = null,
-        DateTime $settlementDate = null,
+        ?DateTime $settlementDate = null,
         $settlementAmount = null
     ) {
         parent::__construct(

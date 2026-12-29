@@ -113,7 +113,7 @@ class Order extends TransactionBase
         $baseAmount = null,
         $baseCurrency = null,
         $authCode = null,
-        DateTime $settlementDate = null,
+        ?DateTime $settlementDate = null,
         $settlementAmount = null,
         $refundAmount = null
     ) {
