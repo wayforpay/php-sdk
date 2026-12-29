@@ -65,10 +65,12 @@ class ProductCollection extends IndexedCollection implements SignatureAbleInterf
         }, $this->values());
     }
 
-    protected function assertItem(mixed $item): void
+    protected function assertItem($item): void
     {
         if (!$item instanceof Product) {
-            throw new \InvalidArgumentException('Expect Product, got ' . get_debug_type($item));
+            $type = (is_object($item) ? get_class($item) : gettype($item));
+
+            throw new \InvalidArgumentException('Expect Product, got ' . $type);
         }
     }
 }

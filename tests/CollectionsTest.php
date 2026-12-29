@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace WayForPay\SDK\Tests;
 
 use PHPUnit\Framework\TestCase;
+use WayForPay\SDK\Collection\IndexedCollection;
 use WayForPay\SDK\Collection\ProductCollection;
 use WayForPay\SDK\Collection\TransactionHistoryCollection;
 use WayForPay\SDK\Domain\Product;
@@ -42,10 +43,27 @@ final class CollectionsTest extends TestCase
 
     public function testProductCollectionRejectsInvalidDeserializedItems(): void
     {
-        $products = new ProductCollection();
-        $this->expectException(\InvalidArgumentException::class);
+        $class = ProductCollection::class;
+        $payload = sprintf(
+            'O:%d:"%s":1:{%s%s}',
+            strlen($class),
+            $class,
+            serialize("\0" . IndexedCollection::class . "\0items"),
+            serialize([new \stdClass()])
+        );
 
-        $products->__unserialize(['items' => [new \stdClass()]]);
+        $this->expectException(\InvalidArgumentException::class);
+        unserialize($payload);
+    }
+
+    public function testProductCollectionRejectsSerializedPayloadWithoutItems(): void
+    {
+        $class = ProductCollection::class;
+        $payload = sprintf('O:%d:"%s":0:{}', strlen($class), $class);
+
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid serialized collection data');
+        unserialize($payload);
     }
 
     /** @dataProvider transactionResponseClasses */

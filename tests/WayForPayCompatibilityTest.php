@@ -105,7 +105,8 @@ final class WayForPayCompatibilityTest extends TestCase
         ]);
 
         $transaction = $serviceResponse->getTransaction();
-        $response = json_decode($handler->getSuccessResponse($transaction), true, flags: JSON_THROW_ON_ERROR);
+        $response = json_decode($handler->getSuccessResponse($transaction), true);
+        self::assertSame(JSON_ERROR_NONE, json_last_error());
 
         self::assertSame(self::REFERENCE, $transaction->getOrderReference());
         self::assertSame(100.5, $transaction->getAmount());

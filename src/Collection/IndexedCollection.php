@@ -14,11 +14,13 @@ namespace WayForPay\SDK\Collection;
  */
 abstract class IndexedCollection implements \ArrayAccess, \Countable, \IteratorAggregate
 {
-    /** @var array<int, T> */
-    private array $items = [];
+    /** @var array<int, T>|null */
+    private $items;
 
     public function __construct($array = null)
     {
+        $this->items = [];
+
         if ($array !== null) {
             $this->addAll($array);
         }
@@ -72,13 +74,14 @@ abstract class IndexedCollection implements \ArrayAccess, \Countable, \IteratorA
         return $this->offsetGet($index);
     }
 
-    public function offsetExists(mixed $offset): bool
+    public function offsetExists($offset): bool
     {
         return array_key_exists($this->normalizeIndex($offset), $this->items);
     }
 
     /** @return T */
-    public function offsetGet(mixed $offset): mixed
+    #[\ReturnTypeWillChange]
+    public function offsetGet($offset)
     {
         if (!$this->offsetExists($offset)) {
             throw new \OutOfBoundsException('No element at position ' . $offset);
@@ -87,14 +90,14 @@ abstract class IndexedCollection implements \ArrayAccess, \Countable, \IteratorA
         return $this->items[(int) $offset];
     }
 
-    public function offsetSet(mixed $offset, mixed $value): void
+    public function offsetSet($offset, $value): void
     {
         $index = $this->normalizeIndex($offset);
         $this->assertItem($value);
         $this->items[$index] = $value;
     }
 
-    public function offsetUnset(mixed $offset): void
+    public function offsetUnset($offset): void
     {
         if (!$this->offsetExists($offset)) {
             throw new \InvalidArgumentException('The key ' . $offset . ' is not present in the collection');
@@ -103,34 +106,26 @@ abstract class IndexedCollection implements \ArrayAccess, \Countable, \IteratorA
         unset($this->items[(int) $offset]);
     }
 
-    /** @return array{items: array<int, T>} */
-    public function __serialize(): array
+    public function __wakeup(): void
     {
-        return ['items' => $this->items];
-    }
-
-    /** @param array{items: array<int, T>} $data */
-    public function __unserialize(array $data): void
-    {
-        if (!isset($data['items']) || !is_array($data['items'])) {
+        // Validate the native payload because unserialize() bypasses the constructor.
+        if (!is_array($this->items)) {
             throw new \InvalidArgumentException('Invalid serialized collection data');
         }
 
-        foreach ($data['items'] as $index => $item) {
+        foreach ($this->items as $index => $item) {
             if (!is_int($index) || $index < 0) {
                 throw new \InvalidArgumentException('Invalid collection index in serialized data');
             }
 
             $this->assertItem($item);
         }
-
-        $this->items = $data['items'];
     }
 
     /** @phpstan-assert T $item */
-    abstract protected function assertItem(mixed $item): void;
+    abstract protected function assertItem($item): void;
 
-    private function normalizeIndex(mixed $index): int
+    private function normalizeIndex($index): int
     {
         if (!is_numeric($index) || $index < 0) {
             throw new \InvalidArgumentException('The index must be a non-negative number');

@@ -23,10 +23,12 @@ use WayForPay\SDK\Domain\TransactionHistory;
  */
 class TransactionHistoryCollection extends IndexedCollection
 {
-    protected function assertItem(mixed $item): void
+    protected function assertItem($item): void
     {
         if (!$item instanceof TransactionHistory) {
-            throw new \InvalidArgumentException('Expect Transaction, got ' . get_debug_type($item));
+            $type = (is_object($item) ? get_class($item) : gettype($item));
+
+            throw new \InvalidArgumentException('Expect Transaction, got ' . $type);
         }
     }
 }
