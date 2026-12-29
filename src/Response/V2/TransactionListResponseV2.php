@@ -14,7 +14,6 @@
 
 namespace WayForPay\SDK\Response\V2;
 
-use Easy\Collections\ArrayList;
 use WayForPay\SDK\Collection\TransactionHistoryCollection;
 use WayForPay\SDK\Domain\V2\TransactionHistoryV2;
 use WayForPay\SDK\Response\TransactionListResponse;
@@ -22,7 +21,7 @@ use WayForPay\SDK\Response\TransactionListResponse;
 class TransactionListResponseV2 extends TransactionListResponse
 {
     /**
-     * @var ArrayList
+     * @var TransactionHistoryCollection
      */
     private $transactionList;
 
@@ -42,7 +41,7 @@ class TransactionListResponseV2 extends TransactionListResponse
     }
 
     /**
-     * @return TransactionHistoryCollection|TransactionHistoryV2
+     * @return TransactionHistoryCollection
      */
     public function getTransactionList()
     {

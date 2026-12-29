@@ -55,9 +55,17 @@ After installing, you need to require Composer's autoloader:
 require 'vendor/autoload.php';
 ```
 
+Projects using the SDK require PHP 7.1 or later. The SDK collections support construction from arrays and traversables,
+addition, numeric indexing, iteration, counting, and conversion to arrays. Generic EasyFramework methods, such as
+sorting and LINQ operations, are no longer available.
+
+Before updating, invalidate stored collections serialized in EasyFramework's legacy `Serializable` format. Regenerate
+any collections you still need from their original data with the new SDK after updating.
+
 ## How to use
 
-All examples require `composer install` before using after cloning from GitHub.
+To run the examples or tests in a standalone SDK checkout, use PHP 7.3 or later and run `composer install`. PHPUnit 9,
+the SDK's development dependency, requires PHP 7.3 or later.
 
 ### Wizard
 
