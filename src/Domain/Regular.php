@@ -82,8 +82,8 @@ class Regular
     public function __construct(
         array $modes,
         $amount = null,
-        DateTime $dateNext = null,
-        DateTime $dateEnd = null,
+        ?DateTime $dateNext = null,
+        ?DateTime $dateEnd = null,
         $count = null,
         $on = null,
         $behavior = null

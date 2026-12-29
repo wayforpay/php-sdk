@@ -49,7 +49,7 @@ class Avia
     private $reservationCode;
 
     public function __construct(
-        DateTime $departureDate = null,
+        ?DateTime $departureDate = null,
         $locationNumber = null,
         $locationCodes = null,
         $nameFirst = null,

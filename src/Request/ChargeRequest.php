@@ -149,7 +149,7 @@ class ChargeRequest extends ApiRequest
         $merchantDomainName,
         $merchantTransactionType = null,
         $merchantTransactionSecureType = null,
-        Client $client = null,
+        ?Client $client = null,
         $serviceUrl = null,
         $holdTimeout = null,
         $merchantAuthType = null,

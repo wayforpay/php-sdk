@@ -133,7 +133,7 @@ class TransactionHistoryV2 extends TransactionHistory
         $fee = null,
         $baseAmount = null,
         $baseCurrency = null,
-        DateTime $settlementDate = null,
+        ?DateTime $settlementDate = null,
         $settlementAmount = null,
         $regularCreated = null,
         $regularCheckout = null,
