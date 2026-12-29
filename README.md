@@ -55,6 +55,9 @@ After installing, you need to require Composer's autoloader:
 require 'vendor/autoload.php';
 ```
 
+The SDK collections support construction from arrays and traversables, addition, numeric indexing, iteration, counting,
+and conversion to arrays. Generic EasyFramework methods, such as sorting and LINQ operations, are no longer available.
+
 ## How to use
 
 All examples require `composer install` before using after cloning from GitHub.

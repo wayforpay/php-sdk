@@ -14,21 +14,16 @@
 
 namespace WayForPay\SDK\Collection;
 
-use Easy\Collections\ArrayList;
 use WayForPay\SDK\Contract\SignatureAbleInterface;
 use WayForPay\SDK\Domain\Product;
 
-class ProductCollection extends ArrayList implements SignatureAbleInterface
+/**
+ * Keeps purchase products in the order used to build payment fields and their signature.
+ *
+ * @extends IndexedCollection<Product>
+ */
+class ProductCollection extends IndexedCollection implements SignatureAbleInterface
 {
-    public function add($item)
-    {
-        if (!$item instanceof Product) {
-            throw new \InvalidArgumentException('Expect Product, got ' . get_class($item));
-        }
-
-        return parent::add($item);
-    }
-
     /**
      * @param string $delimiter
      * @return string
@@ -45,9 +40,9 @@ class ProductCollection extends ArrayList implements SignatureAbleInterface
      */
     public function getNames()
     {
-        return $this->map(function (Product $product) {
+        return array_map(static function (Product $product) {
             return $product->getName();
-        })->values();
+        }, $this->values());
     }
 
     /**
@@ -55,9 +50,9 @@ class ProductCollection extends ArrayList implements SignatureAbleInterface
      */
     public function getCounts()
     {
-        return $this->map(function (Product $product) {
+        return array_map(static function (Product $product) {
             return $product->getCount();
-        })->values();
+        }, $this->values());
     }
 
     /**
@@ -65,8 +60,15 @@ class ProductCollection extends ArrayList implements SignatureAbleInterface
      */
     public function getPrices()
     {
-        return $this->map(function (Product $product) {
+        return array_map(static function (Product $product) {
             return $product->getPrice();
-        })->values();
+        }, $this->values());
+    }
+
+    protected function assertItem(mixed $item): void
+    {
+        if (!$item instanceof Product) {
+            throw new \InvalidArgumentException('Expect Product, got ' . get_debug_type($item));
+        }
     }
 }

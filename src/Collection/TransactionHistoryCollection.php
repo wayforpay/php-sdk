@@ -14,17 +14,19 @@
 
 namespace WayForPay\SDK\Collection;
 
-use Easy\Collections\ArrayList;
 use WayForPay\SDK\Domain\TransactionHistory;
 
-class TransactionHistoryCollection extends ArrayList
+/**
+ * Keeps transaction history records in the order returned by WayForPay.
+ *
+ * @extends IndexedCollection<TransactionHistory>
+ */
+class TransactionHistoryCollection extends IndexedCollection
 {
-    public function add($item)
+    protected function assertItem(mixed $item): void
     {
         if (!$item instanceof TransactionHistory) {
-            throw new \InvalidArgumentException('Expect Transaction, got ' . get_class($item));
+            throw new \InvalidArgumentException('Expect Transaction, got ' . get_debug_type($item));
         }
-
-        return parent::add($item);
     }
 }

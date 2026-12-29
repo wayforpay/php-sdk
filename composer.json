@@ -3,9 +3,8 @@
     "description": "Wayforpay PHP SDK",
     "type": "library",
     "require": {
-        "php": ">= 5.3.3",
+        "php": ">=8.0",
         "ext-json": "*",
-        "easyframework/collections": "~3.2",
         "anlutro/curl": "^1.4"
     },
     "require-dev": {
